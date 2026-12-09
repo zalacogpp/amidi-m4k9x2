@@ -2150,6 +2150,20 @@ const LOCAL=[
  {id:"tapas",n:"Bar de tapas",k:"rest",items:[["Tortilla de patatas (pincho)",200,7,17,11,1],["Montadito de lomo",300,14,30,13,1],["Ración de jamón ibérico (80 g)",270,24,0,19,0],["Croquetas (3)",200,6,18,11,1],["Ensaladilla rusa (tapa)",230,4,16,17,2],["Salmorejo (ración)",250,6,18,17,3],["Pescaíto frito (tapa)",260,14,12,17,1],["Papas aliñás (tapa)",180,6,20,8,3],["Berza (tapa)",250,12,22,13,5]]}
 ];
 const SUPERS=["Mercadona","Carrefour","Lidl","ALDI","Dia","Covirán","Hipercor","Supeco","El Jamón"].map(n=>({id:"s:"+n,n,k:"super",items:[]}));
+// Sushipanda (carta oficial 2022; calorías estimadas por pieza)
+CHAINS.sp={n:"Sushipanda",k:"rest",m:/sushi ?panda/i,items:[
+  ["Pollo teriyaki (tiras de pollo crujiente sobre arroz de sushi, cebolla frita y salsa teriyaki)",670,30,92,20,3],
+  ["Surtido 2x1 nº5 (12 piezas: 4 Ebi Roll, 4 Sésamo Salmón Roll, 2 nigiri de salmón, 2 nigiri de gamba)",680,33,94,19,3],
+  ["Surtido 2x1 nº6 (12 piezas: 4 Surimi Roll, 4 maki de salmón, 4 maki de atún)",470,23,74,9,2.5],
+  ["Surtido 2x1 nº1 (12 piezas: 4 Sésamo Salmón Roll, 4 maki de salmón, 2 nigiri de salmón, 2 de atún)",590,28,80,18,3],
+  ["Surtido 2x1 nº2 (12 piezas: 4 maki de salmón, 2 nigiri de pez mantequilla, 2 de salmón, 2 de atún)",440,24,56,12,2],
+  ["Surtido 2x1 nº3 (12 piezas: 4 Sésamo Roll Atún, 4 Salmón Roll, 2 nigiri de salmón, 2 de pez mantequilla)",680,32,90,22,3],
+  ["Surtido 2x1 nº4 (11 piezas: 4 Salmón Roll, 4 maki de atún, 3 sashimi de salmón)",450,27,58,15,2.5],
+  ["Nigiri de salmón (2 piezas)",104,6,15,2.4,0.4],["Nigiri de atún (2 piezas)",96,7,15,0.6,0.4],
+  ["Maki de salmón (6 piezas)",204,10,31,5.4,1.5],["Maki de atún (6 piezas)",192,12,31,2.4,1.5],
+  ["Pollo Crispy Roll (8 piezas)",520,24,66,20,3],
+  ["Pieza suelta: Ebi Roll (gamba, surimi y aguacate)",56,2.3,8,1.6,0.2],["Pieza suelta: Sésamo Salmón Roll",64,3,8,2.4,0.3],["Pieza suelta: Surimi Roll",50,2,8,1,0.2],
+  ["Pieza suelta: nigiri de salmón",52,3,7.5,1.2,0.1],["Pieza suelta: nigiri de gamba",46,2.8,7.5,0.4,0.1],["Pieza suelta: maki de salmón",34,1.7,5.2,0.9,0.2],["Pieza suelta: maki de atún",32,2,5.2,0.4,0.2]]};
 Object.values(CHAINS).forEach(c=>c.items=c.items.map(mi));LOCAL.forEach(l=>l.items=l.items.map(mi));
 const PLACES=Object.entries(CHAINS).map(([id,c])=>({id:"c:"+id,n:c.n,k:c.k,items:c.items,m:c.m})).concat(LOCAL.map(l=>({id:"l:"+l.id,n:l.n,k:l.k,items:l.items})),SUPERS);
 const FACES=[`<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8 16q4-4 8 0"/></svg>`,`<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8 15.5q4-2 8 0"/></svg>`,`<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8 15h8"/></svg>`,`<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8 14q4 3 8 0"/></svg>`,`<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M7 13.5q5 5 10 0"/></svg>`];
